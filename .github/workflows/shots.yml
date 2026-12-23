@@ -5,7 +5,7 @@ env:
   CI: 1
 jobs:
   ios:
-    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-latest] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env: { EXPO_PUBLIC_API_URL: 'http://localhost:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }

@@ -9,4 +9,5 @@ for t in light dark; do
   xcrun simctl ui $UDID appearance $t
   maestro --device $UDID test -e NAME=ios-$t flow.yaml || rc=1
 done
+cp -r ~/.maestro/tests out/tests; find out -name '*.png' | wc -l
 exit $rc
