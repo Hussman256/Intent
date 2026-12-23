@@ -1,0 +1,315 @@
+appId: xyz.runintent.app
+---
+- runScript:
+    file: mode.js
+    env:
+      MODE: ok
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: "Create your account"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: "Create your account"
+- extendedWaitUntil:
+    visible: "Continue"
+    timeout: 20000
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: ".*248\\.50"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Recent activity"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-01-home
+- tapOn: "Bills"
+- extendedWaitUntil:
+    visible: ".*coming soon.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-02-bills
+- tapOn: "Back to home"
+- extendedWaitUntil:
+    visible: "Your balance"
+    timeout: 20000
+- tapOn: "Airtime"
+- extendedWaitUntil:
+    visible: ".*coming soon.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-03-airtime
+- tapOn: "Back to home"
+- extendedWaitUntil:
+    visible: "Your balance"
+    timeout: 20000
+- tapOn: "Pay.*"
+- extendedWaitUntil:
+    visible: ".*anywhere.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-04-pay
+- tapOn: "Send"
+- extendedWaitUntil:
+    visible: ".*to anyone.*"
+    timeout: 20000
+- tapOn: "Amount"
+- inputText: "25"
+- hideKeyboard:
+    optional: true
+- tapOn: "To"
+- inputText: "nobody.xlm"
+- hideKeyboard:
+    optional: true
+- scrollUntilVisible:
+    element: "Review"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Review"
+- extendedWaitUntil:
+    visible: ".*not registered.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-05-send-refused
+- tapOn: "To"
+- eraseText: 20
+- inputText: "deon.xlm"
+- hideKeyboard:
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-06-send
+- runScript:
+    file: mode.js
+    env:
+      MODE: lost
+- scrollUntilVisible:
+    element: "Review"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Review"
+- extendedWaitUntil:
+    visible: "Approve with passkey"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-07-send-review
+- tapOn: "Approve with passkey"
+- extendedWaitUntil:
+    visible: ".*may have gone through.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-08-send-unsure
+- tapOn: "Try again"
+- extendedWaitUntil:
+    visible: ".*money is sent.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-09-send-done
+- runScript:
+    file: mode.js
+    env:
+      MODE: ok
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Your balance"
+    timeout: 20000
+- tapOn: "Pay.*"
+- extendedWaitUntil:
+    visible: ".*anywhere.*"
+    timeout: 20000
+- tapOn: "Swap"
+- extendedWaitUntil:
+    visible: ".*into dollars.*"
+    timeout: 20000
+- tapOn: "Amount in XLM"
+- inputText: "50"
+- hideKeyboard:
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-10-swap
+- scrollUntilVisible:
+    element: "Get a price"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Get a price"
+- extendedWaitUntil:
+    visible: "Approve with passkey"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-11-swap-review
+- tapOn: "Approve with passkey"
+- extendedWaitUntil:
+    visible: ".*swap is done.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-12-swap-done
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Your balance"
+    timeout: 20000
+- runScript:
+    file: mode.js
+    env:
+      MODE: testnet
+- tapOn: "Off-ramp"
+- extendedWaitUntil:
+    visible: ".*mainnet only.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-13-off-ramp-testnet
+- runScript:
+    file: mode.js
+    env:
+      MODE: ok
+- tapOn: "Try again"
+- extendedWaitUntil:
+    visible: "Access Bank"
+    timeout: 20000
+- tapOn: "Amount in USDC"
+- inputText: "20"
+- hideKeyboard:
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-14-off-ramp-banks
+- scrollUntilVisible:
+    element: "Access Bank"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Access Bank"
+- tapOn: "Account number"
+- inputText: "0123456789"
+- hideKeyboard:
+    optional: true
+- extendedWaitUntil:
+    visible: "ADA NGOZI OBI"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-15-off-ramp-name
+- scrollUntilVisible:
+    element: "Review"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Review"
+- extendedWaitUntil:
+    visible: "Approve with passkey"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-16-off-ramp-review
+- tapOn: "Approve with passkey"
+- extendedWaitUntil:
+    visible: ".*on its way.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-17-off-ramp-tracking
+- extendedWaitUntil:
+    visible: ".*landed.*"
+    timeout: 40000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-18-off-ramp-paid
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Your balance"
+    timeout: 20000
+- tapOn: "Activity.*"
+- extendedWaitUntil:
+    visible: "Off-ramp to Access Bank"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-19-activity
+- tapOn: "Chat.*"
+- extendedWaitUntil:
+    visible: ".*what you need.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-20-chat
+- tapOn: "What's my balance.*"
+- extendedWaitUntil:
+    visible: ".*held as USDC.*"
+    timeout: 20000
+- tapOn: "Message"
+- inputText: "Swap 50 XLM to USDC"
+- hideKeyboard:
+    optional: true
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: "Thinking.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-21-chat-race
+- extendedWaitUntil:
+    visible: "Review Kestrel's plan"
+    timeout: 40000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-22-chat-race-done
+- tapOn: "Review Kestrel's plan"
+- extendedWaitUntil:
+    visible: "Approve with passkey"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-23-chat-swap
+- tapOn: "Approve with passkey"
+- extendedWaitUntil:
+    visible: "Swap done"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-24-chat-swap-done
+- tapOn: "Message"
+- inputText: "Send 25 USDC to deon.xlm"
+- hideKeyboard:
+    optional: true
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: "Review and send"
+    timeout: 20000
+- tapOn: "Message"
+- inputText: "Off-ramp 20 USDC to my bank"
+- hideKeyboard:
+    optional: true
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: "Choose the bank"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-25-chat-cards
+- tapOn: "Choose the bank"
+- extendedWaitUntil:
+    visible: ".*naira out.*"
+    timeout: 20000
+- tapOn: "Back"
+- runScript:
+    file: mode.js
+    env:
+      MODE: down
+- tapOn: "Activity.*"
+- extendedWaitUntil:
+    visible: ".*not responding.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: out/${NAME}-26-activity-backend-down

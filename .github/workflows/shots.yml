@@ -1,0 +1,61 @@
+name: Shell screenshots (throwaway)
+on: { push: { branches: [ci/shell-screenshots] } }
+env:
+  MAESTRO_CLI_NO_ANALYTICS: 1
+  CI: 1
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { EXPO_PUBLIC_API_URL: 'http://10.0.2.2:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: pnpm install --frozen-lockfile
+      - run: npx expo prebuild -p android --no-install && sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+        working-directory: apps/mobile
+      - run: |
+          cp ../../../shots/passkey.fake.ts ../src/account/passkey.ts
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
+          cp app/build/outputs/apk/release/app-release.apk ../../../shots/fake.apk
+        working-directory: apps/mobile/android
+      - run: curl -fsSL https://get.maestro.mobile.dev | bash
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_7, script: bash shots/android.sh }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: shots/out }
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env: { EXPO_PUBLIC_API_URL: 'http://localhost:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: pnpm install --frozen-lockfile
+      - run: npx expo prebuild -p ios
+        working-directory: apps/mobile
+      - run: |
+          set -o pipefail
+          build() { xcodebuild -workspace Intent.xcworkspace -scheme Intent -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -quiet; }
+          xcodebuild -version
+          cp ../../../shots/passkey.fake.ts ../src/account/passkey.ts
+          build
+          cp -R build/Build/Products/Release-iphonesimulator/Intent.app ../../../shots/fake.app
+        working-directory: apps/mobile/ios
+      - run: curl -fsSL https://get.maestro.mobile.dev | bash
+      - run: bash shots/ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios, path: shots/out }
