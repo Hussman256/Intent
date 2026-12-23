@@ -1,11 +1,11 @@
 name: Shell screenshots (throwaway)
-on: { push: { branches: [ci/shell-ios] } }
+on: { push: { branches: [ci/shell-ios-intel] } }
 env:
   MAESTRO_CLI_NO_ANALYTICS: 1
   CI: 1
 jobs:
   ios:
-    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env: { EXPO_PUBLIC_API_URL: 'http://localhost:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
@@ -24,7 +24,7 @@ jobs:
         working-directory: apps/mobile
       - run: |
           set -o pipefail
-          build() { xcodebuild -workspace Intent.xcworkspace -scheme Intent -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -quiet; }
+          build() { xcodebuild -workspace Intent.xcworkspace -scheme Intent -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- -quiet; }
           xcodebuild -version
           cp ../../../shots/passkey.fake.ts ../src/account/passkey.ts
           build
