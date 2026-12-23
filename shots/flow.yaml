@@ -59,11 +59,15 @@ appId: xyz.runintent.app
 - extendedWaitUntil:
     visible: ".*to anyone.*"
     timeout: 20000
-- tapOn: "Amount"
+- tapOn:
+    text: "Amount"
+    index: 1
 - inputText: "25"
 - hideKeyboard:
     optional: true
-- tapOn: "To"
+- tapOn:
+    text: "To"
+    index: 1
 - inputText: "nobody.xlm"
 - hideKeyboard:
     optional: true
@@ -78,7 +82,9 @@ appId: xyz.runintent.app
 - waitForAnimationToEnd:
     timeout: 1500
 - takeScreenshot: out/${NAME}-05-send-refused
-- tapOn: "To"
+- tapOn:
+    text: "To"
+    index: 1
 - eraseText: 20
 - inputText: "deon.xlm"
 - hideKeyboard:
@@ -131,7 +137,9 @@ appId: xyz.runintent.app
 - extendedWaitUntil:
     visible: ".*into dollars.*"
     timeout: 20000
-- tapOn: "Amount in XLM"
+- tapOn:
+    text: "Amount in XLM"
+    index: 1
 - inputText: "50"
 - hideKeyboard:
     optional: true
@@ -179,7 +187,9 @@ appId: xyz.runintent.app
 - extendedWaitUntil:
     visible: "Access Bank"
     timeout: 20000
-- tapOn: "Amount in USDC"
+- tapOn:
+    text: "Amount in USDC"
+    index: 1
 - inputText: "20"
 - hideKeyboard:
     optional: true
@@ -191,7 +201,9 @@ appId: xyz.runintent.app
     direction: DOWN
     timeout: 15000
 - tapOn: "Access Bank"
-- tapOn: "Account number"
+- tapOn:
+    text: "Account number"
+    index: 1
 - inputText: "0123456789"
 - hideKeyboard:
     optional: true
