@@ -313,3 +313,25 @@ appId: xyz.runintent.app
 - waitForAnimationToEnd:
     timeout: 1500
 - takeScreenshot: out/${NAME}-26-activity-backend-down
+- runScript:
+    file: mode.js
+    env:
+      MODE: ok
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Your balance"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Sign out"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "I already have one"
+    timeout: 20000
+- tapOn: "I already have one"
+- extendedWaitUntil:
+    visible: ".*248\\.50"
+    timeout: 20000

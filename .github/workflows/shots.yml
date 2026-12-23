@@ -33,7 +33,7 @@ jobs:
         if: always()
         with: { name: android, path: shots/out }
   ios:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 90
     env: { EXPO_PUBLIC_API_URL: 'http://localhost:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
     steps:
