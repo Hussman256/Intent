@@ -1,46 +1,18 @@
 name: Shell screenshots (throwaway)
-on: { push: { branches: [ci/shell-screenshots] } }
+on: { push: { branches: [ci/shell-ios] } }
 env:
   MAESTRO_CLI_NO_ANALYTICS: 1
   CI: 1
 jobs:
-  android:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env: { EXPO_PUBLIC_API_URL: 'http://10.0.2.2:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: pnpm }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - run: pnpm install --frozen-lockfile
-      - run: npx expo prebuild -p android --no-install && sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
-        working-directory: apps/mobile
-      - run: |
-          cp ../../../shots/passkey.fake.ts ../src/account/passkey.ts
-          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
-          cp app/build/outputs/apk/release/app-release.apk ../../../shots/fake.apk
-          tar -C ../../../shots -cf ../../../shots/app-android.tar fake.apk
-        working-directory: apps/mobile/android
-      - run: curl -fsSL https://get.maestro.mobile.dev | bash
-      - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_7, script: bash shots/android.sh }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: app-android, path: shots/app-android.tar }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: android, path: shots/out }
   ios:
-    runs-on: macos-latest
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env: { EXPO_PUBLIC_API_URL: 'http://localhost:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
     steps:
+      - run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version; xcrun simctl list devices available | grep iPhone | head
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -63,7 +35,7 @@ jobs:
       - run: bash shots/ios.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: app-ios, path: shots/app-ios.tar }
+        with: { name: "app-${{ matrix.os }}", path: shots/app-ios.tar }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: ios, path: shots/out }
+        with: { name: "${{ matrix.os }}", path: shots/out }
