@@ -28,7 +28,7 @@ createServer((req, res) => {
     if (path === '/accounts/me') return send(200, { accounts: [{ chain: 'stellar', address: C }], balanceUsd: '248.5', recoveryDevices: 1 })
     if (path === '/accounts/build') return send(200, { envelope: 'e', payload: 'cGF5bG9hZA' })
     // The first answer is lost on purpose, to show what the app says then.
-    if (path === '/accounts/submit') return mode === 'lost' && submits++ === 0 ? req.socket.destroy() : send(200, { ok: true, hash: 'h' })
+    if (path === '/accounts/submit') return mode === 'lost' && submits++ === 0 ? send(503, {}) : send(200, { ok: true, hash: 'h' })
     if (path === '/prices/market') return send(200, { prices: { XLM: {}, USDC: {}, AQUA: {}, EURC: {}, yXLM: {} } })
     if (path === '/send/resolve') return body.recipient === 'nobody.xlm' ? send(404, { error: 'nobody.xlm is not registered', code: 'not_found' }) : send(200, { input: body.recipient, kind: 'soroban-domain', address: G, resolvedOn: 'stellar-mainnet' })
     if (path === '/swap/quote') return send(200, { best: quote(Number(body.amount)), quotes: [] })
