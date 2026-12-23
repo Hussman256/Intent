@@ -10,20 +10,10 @@ jobs:
     env: { EXPO_PUBLIC_API_URL: 'http://10.0.2.2:4010/api', EXPO_PUBLIC_STELLAR_NETWORK: testnet }
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: pnpm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: pnpm install --frozen-lockfile
-      - run: npx expo prebuild -p android --no-install && sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
-        working-directory: apps/mobile
-      - run: |
-          cp ../../../shots/passkey.fake.ts ../src/account/passkey.ts
-          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
-          cp app/build/outputs/apk/release/app-release.apk ../../../shots/fake.apk
-          tar -C ../../../shots -cf ../../../shots/app-android.tar fake.apk
-        working-directory: apps/mobile/android
+      - run: gh run download 51380028883 -n app-android -D shots && tar -C shots -xf shots/app-android.tar
+        env: { GH_TOKEN: '${{ github.token }}' }
       - run: curl -fsSL https://get.maestro.mobile.dev | bash
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

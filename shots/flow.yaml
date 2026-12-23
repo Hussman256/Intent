@@ -205,8 +205,6 @@ appId: xyz.runintent.app
     text: "Account number"
     index: 1
 - inputText: "0123456789"
-- hideKeyboard:
-    optional: true
 - extendedWaitUntil:
     visible: "ADA NGOZI OBI"
     timeout: 20000
